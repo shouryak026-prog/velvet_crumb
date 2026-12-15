@@ -3,200 +3,378 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velvet Crumb | Artisanal Confectionery</title>
+  <title>Velvet Crumb | Fresh Cakes, Bakery & Confectionery</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Sticky Header -->
   <header class="navbar">
-    <div class="logo" id="nav-shop-name">Velvet <span>Crumb</span></div>
-    <nav class="nav-links">
-      <a href="#menu">Menu</a>
-      <a href="#custom-cake">Custom Cake</a>
-      <a href="#contact">Contact & Owner</a>
-    </nav>
+    <div class="brand">
+      <div class="brand-icon">🎂</div>
+      <div>
+        <div class="logo" id="nav-shop-name">VELVET CONFECTIONERY</div>
+        <div class="brand-sub" id="nav-shop-sub">FRESH CAKES, BAKERY & SNACKS • EST. 2026</div>
+      </div>
+    </div>
+
     <div class="nav-actions">
-      <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme">🌓</button>
-      <button id="owner-btn" class="owner-pill">🔒 Owner Login</button>
+      <button id="owner-btn" class="owner-pill">🔒 Owner</button>
       <button id="cart-btn" class="cart-btn">
-        🛒 Cart <span id="cart-count">0</span>
+        🛍️ Cart <span id="cart-count">0</span>
       </button>
     </div>
   </header>
 
+  <!-- Scrollable Category Bar -->
+  <nav class="sub-nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#cake-studio">Custom Cake Studio</a>
+    <a href="#shelf" onclick="quickFilter('Cookies')">Cookies</a>
+    <a href="#shelf" onclick="quickFilter('Chocolates')">Chocolates</a>
+    <a href="#shelf" onclick="quickFilter('Namkeen & Snacks')">Snacks</a>
+    <a href="#contact">Owner & Contact</a>
+  </nav>
+
   <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content">
-      <span class="badge" id="hero-badge">Handcrafted Daily • Fresh Ingredients</span>
-      <h1 id="hero-title">Small-Batch Chocolates & Artisanal Pastries</h1>
-      <p id="hero-subtitle">Order freshly baked cakes, hand-tempered truffles, and festive sweet boxes crafted to perfection.</p>
-      <div class="hero-btns">
-        <a href="#menu" class="btn-primary">Explore Menu</a>
-        <a href="#custom-cake" class="btn-secondary">Build Custom Cake</a>
+  <section id="home" class="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span> 100% Fresh Daily • 100% Eggless Available
+        </div>
+        <h1>Handcrafted Cakes & Treats, Built Your Way.</h1>
+        <p class="hero-desc">
+          Design custom celebration cakes with a live visual preview, or add fresh bakery cookies, crispy namkeen, Kinder Joy & artisanal chocolates straight to your order box.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#cake-studio" class="btn-primary">🎂 Design Custom Cake</a>
+          <a href="#shelf" class="btn-secondary">Explore Confectionery Shelf</a>
+        </div>
+
+        <div class="info-banner">
+          <span>✨</span>
+          <div>
+            <strong>All-In-One Order Box:</strong> Order both Custom Cakes & Counter Snacks online for pickup or doorstep delivery.
+          </div>
+        </div>
+
+        <div class="rating-row">
+          <span class="stars">★★★★★</span>
+          <span>Rated <strong>4.9</strong> by happy neighborhood families</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-image-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Signature Chocolate Truffle Cake" />
+          <div class="floating-special">
+            <span class="special-dot"></span>
+            <div>
+              <strong>Today's Fresh Batch:</strong> Belgian Truffle Cakes, Butter Jeera Cookies & Masala Mathri!
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Owner Live Studio (Hidden until Owner Logs In) -->
+  <!-- Owner Admin Panel (Hidden until Owner Logs In) -->
   <section id="owner-panel" class="owner-panel hidden">
     <div class="owner-header">
       <div>
-        <h2>👑 Live Owner Studio</h2>
-        <p>Add new items below or click <strong>✏️ Edit</strong> on any menu card to update prices, names, or photos live.</p>
+        <h2>👑 Owner Control Studio</h2>
+        <p>Add new products or click <strong>✏️ Edit</strong> on any item card below to change prices, names, photos, or stock status.</p>
       </div>
-      <button id="logout-btn" class="btn-secondary">Lock & Logout</button>
+      <div class="owner-header-btns">
+        <button id="reset-demo-btn" class="btn-secondary">Reset Defaults</button>
+        <button id="logout-btn" class="btn-primary">Lock & Exit</button>
+      </div>
     </div>
 
     <form id="add-item-form" class="add-item-grid">
-      <input type="text" id="item-name" placeholder="Item Name (e.g., Pistachio Rose Tart)" required />
+      <input type="text" id="item-name" placeholder="Product Name (e.g., Butter Jeera Cookies)" required />
       <select id="item-category">
+        <option value="Cookies">Cookies</option>
         <option value="Chocolates">Chocolates</option>
-        <option value="Pastries">Pastries</option>
-        <option value="Mithai Fusion">Mithai Fusion</option>
-        <option value="Gift Boxes">Gift Boxes</option>
+        <option value="Namkeen & Snacks">Namkeen & Snacks</option>
+        <option value="Pastries & Cakes">Pastries & Cakes</option>
+        <option value="Drinks & Essentials">Drinks & Essentials</option>
       </select>
+      <input type="text" id="item-weight" placeholder="Pack Size (e.g., 250G PACK)" required />
       <input type="number" id="item-price" placeholder="Price (₹)" required />
-      <input type="text" id="item-tag" placeholder="Tag (e.g., Eggless, Signature)" required />
       <input type="url" id="item-image" placeholder="Photo URL (https://...)" required />
-      <input type="text" id="item-desc" placeholder="Short description..." required />
-      <button type="submit" class="btn-primary">+ Add Live Item</button>
+      <input type="text" id="item-desc" placeholder="Short appetizing description..." required />
+      <button type="submit" class="btn-primary">+ Add to Shelf</button>
     </form>
   </section>
 
-  <!-- Menu Section -->
-  <section id="menu" class="section">
-    <div class="section-header">
-      <h2>Signature Creations</h2>
-      <div class="filter-bar" id="filter-bar">
-        <button class="filter-btn active" data-category="All">All</button>
-        <button class="filter-btn" data-category="Chocolates">Chocolates</button>
-        <button class="filter-btn" data-category="Pastries">Pastries</button>
-        <button class="filter-btn" data-category="Mithai Fusion">Mithai Fusion</button>
-        <button class="filter-btn" data-category="Gift Boxes">Gift Boxes</button>
-      </div>
+  <!-- Shop by Category Quick Cards -->
+  <section class="section category-strip-section">
+    <div class="section-center-head">
+      <h2>Shop by Category</h2>
+      <p>From custom celebration cakes to daily bakery cookies, chocolates, snacks & essentials</p>
     </div>
-
-    <div id="menu-grid" class="menu-grid">
-      <p>Loading fresh creations...</p>
-    </div>
-  </section>
-
-  <!-- Custom Cake Builder -->
-  <section id="custom-cake" class="section custom-section">
-    <div class="custom-card">
-      <div class="custom-info">
-        <span class="badge">Made to Order</span>
-        <h2>Design Your Custom Celebration Cake</h2>
-        <p>Choose your size, sponge flavor, and personalized message with instant price calculation.</p>
-        <div class="builder-controls">
-          <label>
-            Cake Weight
-            <select id="cake-size">
-              <option value="750">500g (Serves 4-6) — ₹750</option>
-              <option value="1400">1 Kg (Serves 8-12) — ₹1,400</option>
-              <option value="2600">2 Kg (Serves 18-24) — ₹2,600</option>
-            </select>
-          </label>
-          <label>
-            Flavor & Filling
-            <select id="cake-flavor">
-              <option value="0">Belgian Dark Chocolate Ganache (+₹0)</option>
-              <option value="150">Fresh Strawberry & Mascarpone (+₹150)</option>
-              <option value="200">Roasted Hazelnut Praline (+₹200)</option>
-              <option value="100">Rasmalai & Pistachio Tres Leches (+₹100)</option>
-            </select>
-          </label>
-          <label>
-            Dietary Preference
-            <select id="cake-diet">
-              <option value="Eggless">Eggless</option>
-              <option value="Classic">Classic (With Egg)</option>
-            </select>
-          </label>
-          <label>
-            Message on Cake
-            <input type="text" id="cake-msg" placeholder="e.g., Happy Birthday!" maxlength="40" />
-          </label>
+    <div class="category-cards">
+      <a href="#cake-studio" class="cat-card">
+        <div class="cat-icon">🎂</div>
+        <div>
+          <strong>Custom Cakes</strong>
+          <span>Live Cake Builder</span>
         </div>
-        <div class="builder-footer">
-          <div class="price-display">Total: <span id="custom-price">₹750</span></div>
-          <button id="add-custom-cake" class="btn-primary">Add Custom Cake to Cart</button>
+      </a>
+      <div class="cat-card" onclick="quickFilter('Cookies')">
+        <div class="cat-icon">🍪</div>
+        <div>
+          <strong>Bakery Cookies</strong>
+          <span>Jeera, Almond & Choco</span>
+        </div>
+      </div>
+      <div class="cat-card" onclick="quickFilter('Chocolates')">
+        <div class="cat-icon">🍫</div>
+        <div>
+          <strong>Chocolates</strong>
+          <span>Truffles & Kinder Joy</span>
+        </div>
+      </div>
+      <div class="cat-card" onclick="quickFilter('Namkeen & Snacks')">
+        <div class="cat-icon">🥨</div>
+        <div>
+          <strong>Namkeen & Snacks</strong>
+          <span>Bhujia, Mathri & Patties</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Home Page Owner & Store Contact Section -->
+  <!-- LIVE INTERACTIVE CUSTOM CAKE STUDIO -->
+  <section id="cake-studio" class="section studio-section">
+    <div class="section-center-head">
+      <h2>Custom Cake Studio</h2>
+      <p>Design your celebration cake step by step—watch your live cake preview update with sponge layers, frosting color, drips, rosettes, and inscription in real time.</p>
+    </div>
+
+    <div class="studio-container">
+      <!-- Live Visual SVG Cake Preview -->
+      <div class="studio-preview-box">
+        <div class="studio-badges">
+          <span class="veg-badge"><span class="veg-dot"></span> <span id="preview-diet-text">100% Eggless</span></span>
+          <span class="weight-badge" id="preview-weight-text">1 Pound • Serves 4–6</span>
+        </div>
+
+        <div class="preview-label">Live Cake Preview</div>
+
+        <!-- Dynamic SVG Cake Illustration -->
+        <div class="svg-stage">
+          <svg id="live-cake-svg" viewBox="0 0 320 230" width="290" height="210">
+            <!-- Cake Stand -->
+            <ellipse cx="160" cy="198" rx="115" ry="16" fill="#e6dce3" />
+            <ellipse cx="160" cy="193" rx="110" ry="13" fill="#f7f2f6" stroke="#d5c6d1" stroke-width="2" />
+            <rect x="145" y="198" width="30" height="18" rx="4" fill="#d5c6d1" />
+            <ellipse cx="160" cy="218" rx="52" ry="7" fill="#c7b3c2" />
+
+            <!-- Cake Main Cylinder Body -->
+            <path id="svg-frosting-body" d="M 75 110 L 75 178 A 85 16 0 0 0 245 178 L 245 110 Z" fill="#fff8f0" stroke="#e2d4c8" stroke-width="2" />
+
+            <!-- Cutaway Sponge Layers Window (shows inner flavor) -->
+            <rect id="svg-sponge-top" x="92" y="124" width="28" height="16" rx="3" fill="#f5deb3" />
+            <rect id="svg-filling-layer" x="92" y="140" width="28" height="6" rx="2" fill="#d97b93" />
+            <rect id="svg-sponge-bottom" x="92" y="146" width="28" height="16" rx="3" fill="#f5deb3" />
+
+            <!-- Cake Top Surface -->
+            <ellipse id="svg-frosting-top" cx="160" cy="110" rx="85" ry="18" fill="#fffdf9" stroke="#e2d4c8" stroke-width="2" />
+
+            <!-- Chocolate / Berry Drip Layer -->
+            <path id="svg-drip" d="M 75 110 A 85 18 0 0 0 245 110 C 245 128, 232 135, 228 120 C 222 108, 214 142, 206 142 C 198 142, 195 116, 186 116 C 176 116, 174 148, 165 148 C 156 148, 152 120, 142 120 C 132 120, 128 138, 120 138 C 112 138, 108 115, 98 115 C 88 115, 84 130, 75 118 Z" fill="#4a2511" opacity="0.95" />
+
+            <!-- Cream Rosettes -->
+            <g id="svg-rosettes" fill="#f3d1dc">
+              <circle cx="105" cy="102" r="9" />
+              <circle cx="132" cy="97" r="9" />
+              <circle cx="160" cy="95" r="9" />
+              <circle cx="188" cy="97" r="9" />
+              <circle cx="215" cy="102" r="9" />
+            </g>
+
+            <!-- Toppings (Cherries / Choco Chips) -->
+            <g id="svg-toppings">
+              <circle cx="122" cy="108" r="5" fill="#b81d48" />
+              <circle cx="198" cy="108" r="5" fill="#b81d48" />
+              <circle cx="145" cy="112" r="3" fill="#d4a373" />
+              <circle cx="176" cy="112" r="3" fill="#d4a373" />
+            </g>
+
+            <!-- Birthday Candle -->
+            <rect x="157" y="70" width="6" height="24" rx="2" fill="#ffffff" stroke="#b8336a" stroke-width="1.5" />
+            <path d="M 160 55 Q 166 63 160 69 Q 154 63 160 55 Z" fill="#ff9f1c" />
+          </svg>
+        </div>
+
+        <div class="inscription-board">
+          <small>CAKE BOARD INSCRIPTION</small>
+          <div id="preview-inscription">"Happy Birthday!"</div>
+        </div>
+      </div>
+
+      <!-- Customizer Controls -->
+      <div class="studio-controls-box">
+        <div class="control-group">
+          <label>1. Weight & Servings</label>
+          <div class="pill-options" id="weight-options">
+            <button type="button" class="opt-pill active" data-price="650" data-label="1 Pound • Serves 4–6">1 Pound (₹650)</button>
+            <button type="button" class="opt-pill" data-price="1200" data-label="2 Pounds • Serves 10–12">2 Pounds (₹1,200)</button>
+            <button type="button" class="opt-pill" data-price="1750" data-label="3 Pounds • Serves 16–20">3 Pounds (₹1,750)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>2. Sponge & Inner Filling</label>
+          <select id="studio-sponge">
+            <option value="0" data-sponge="#f5deb3" data-fill="#fff0f5">Classic Vanilla & Whipped Cream (+₹0)</option>
+            <option value="100" data-sponge="#4e2a1e" data-fill="#2b140e">Belgian Dark Chocolate Truffle (+₹100)</option>
+            <option value="150" data-sponge="#b8293d" data-fill="#ffffff">Red Velvet & Cream Cheese (+₹150)</option>
+            <option value="150" data-sponge="#f3d58d" data-fill="#7aa36e">Rasmalai & Pistachio Fusion (+₹150)</option>
+            <option value="120" data-sponge="#f7cad0" data-fill="#d9385a">Fresh Strawberry & Choco Chips (+₹120)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>3. Outer Frosting & Drip Style</label>
+          <div class="two-col">
+            <select id="studio-frosting">
+              <option value="#fff8f0">Vanilla Cream</option>
+              <option value="#f9d5e5">Blush Rose Pink</option>
+              <option value="#5c3324">Rich Chocolate</option>
+              <option value="#d8e8d2">Pastel Pistachio</option>
+              <option value="#d6e6f2">Sky Blue</option>
+            </select>
+            <select id="studio-drip">
+              <option value="#4a2511">Dark Choco Drip</option>
+              <option value="#b8336a">Berry Jam Drip</option>
+              <option value="#d9822b">Caramel Drip</option>
+              <option value="none">No Drip (Clean Finish)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>4. Dietary & Cake Board Message</label>
+          <div class="two-col">
+            <select id="studio-diet">
+              <option value="100% Eggless">100% Eggless</option>
+              <option value="Classic (With Egg)">Classic (With Egg)</option>
+            </select>
+            <input type="text" id="studio-msg" value="Happy Birthday!" maxlength="32" placeholder="Write name or wish..." />
+          </div>
+        </div>
+
+        <div class="studio-checkout-bar">
+          <div>
+            <small>Custom Cake Total</small>
+            <div class="studio-price" id="studio-total-price">₹650</div>
+          </div>
+          <button id="add-studio-cake-btn" class="btn-primary">Add Custom Cake to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFECTIONERY & BAKERY SHELF -->
+  <section id="shelf" class="section">
+    <div class="section-center-head">
+      <h2>Confectionery & Bakery Shelf</h2>
+      <p>Freshly baked cookies, crispy namkeen, Kinder Joy, and artisanal chocolates—ready to add to your order box.</p>
+    </div>
+
+    <!-- Filter Pills + Live Search Bar -->
+    <div class="shelf-toolbar">
+      <div class="filter-pills" id="filter-bar">
+        <!-- Dynamically rendered with item counts -->
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="shelf-search" placeholder="Search Kinder Joy, Jeera Cookies, Bhujia, Truffles..." />
+      </div>
+    </div>
+
+    <div id="menu-grid" class="menu-grid"></div>
+  </section>
+
+  <!-- Owner & Store Info Footer -->
   <footer id="contact" class="footer">
     <div class="footer-grid">
       <div>
-        <h3 id="footer-shop-name">Velvet <span>Crumb</span></h3>
-        <p id="footer-tagline">Crafted with single-origin couverture chocolate, organic dairy, and zero artificial preservatives.</p>
-        <p style="margin-top: 0.8rem;"><strong>Founder / Baker:</strong> <span id="display-owner-name">Your Name</span></p>
+        <h3 id="footer-shop-name">VELVET CONFECTIONERY</h3>
+        <p id="footer-tagline">Fresh custom celebration cakes, artisanal chocolates, cookies, and daily snacks crafted with care.</p>
+        <p class="owner-tag">👑 <strong>Owner:</strong> <span id="display-owner-name">Your Name</span></p>
       </div>
       <div>
-        <h4>Direct Contact</h4>
-        <p>💬 WhatsApp: <a id="display-whatsapp" href="#" target="_blank" style="color: var(--accent); font-weight: 600; text-decoration: none;">+91 98765 43210</a></p>
-        <p>✉️ Gmail: <a id="display-email" href="#" style="color: var(--accent); font-weight: 600; text-decoration: none;">yourname@gmail.com</a></p>
-        <p id="display-address" style="margin-top: 0.4rem;">📍 Your Shop Address / City</p>
+        <h4>Direct Orders & Contact</h4>
+        <p>💬 WhatsApp: <a id="display-whatsapp" href="#" target="_blank">+91 98765 43210</a></p>
+        <p>✉️ Gmail: <a id="display-email" href="#">yourname@gmail.com</a></p>
+        <p id="display-address">📍 Your Shop Address</p>
       </div>
       <div>
-        <h4>Kitchen Hours</h4>
-        <p id="display-hours">Tue – Sun: 10:00 AM – 9:30 PM</p>
-        <p style="margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted);">Click any item above to add to your box and send your order directly on WhatsApp.</p>
+        <h4>Store Timings</h4>
+        <p id="display-hours">Open Daily: 9:30 AM – 10:00 PM</p>
+        <p class="muted-note">Same-day custom cakes available on orders placed 3 hours in advance.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Slide-Out Shopping Cart -->
+  <!-- Slide-Out Cart Drawer -->
   <div id="cart-drawer" class="cart-drawer">
     <div class="cart-header">
-      <h3>Your Sweet Box</h3>
+      <h3>Your Order Box</h3>
       <button id="close-cart" class="icon-btn">✕</button>
     </div>
     <div id="cart-items" class="cart-items"></div>
     <div class="cart-footer">
-      <input type="text" id="customer-name" placeholder="Your Name" required />
-      <input type="text" id="customer-address" placeholder="Delivery Address / Pickup" required />
+      <input type="text" id="customer-name" placeholder="Your Full Name" required />
+      <select id="order-type">
+        <option value="Home Delivery">Home Delivery</option>
+        <option value="Store Counter Pickup">Store Counter Pickup</option>
+      </select>
+      <input type="text" id="customer-address" placeholder="Delivery Address / Landmark" required />
       <div class="cart-total">
-        <span>Total Payable:</span>
+        <span>Total Amount:</span>
         <strong id="cart-total-price">₹0</strong>
       </div>
-      <button id="checkout-whatsapp" class="btn-primary full-width">Order via WhatsApp 💬</button>
+      <button id="checkout-whatsapp" class="btn-primary full-width">Send Order on WhatsApp 💬</button>
     </div>
   </div>
 
   <!-- Owner Login Modal -->
   <div id="login-modal" class="modal hidden">
     <div class="modal-box">
-      <h3>Owner Access Only</h3>
-      <p>Sign in with your Firebase Owner credentials to manage the live menu.</p>
-      <input type="email" id="owner-email-input" placeholder="Owner Email" />
-      <input type="password" id="owner-password-input" placeholder="Password" />
-      <p id="login-error" class="error-text hidden">Invalid email or password.</p>
+      <h3>🔒 Owner Studio Access</h3>
+      <p>Enter the owner passcode to add products, edit prices, or update photos.</p>
+      <input type="password" id="owner-password-input" placeholder="Enter owner password..." />
+      <p id="login-error" class="error-text hidden">Incorrect password. Customers cannot edit store items.</p>
       <div class="modal-actions">
         <button id="cancel-login" class="btn-secondary">Cancel</button>
-        <button id="submit-login" class="btn-primary">Unlock Studio</button>
+        <button id="submit-login" class="btn-primary">Unlock</button>
       </div>
     </div>
   </div>
 
-  <!-- In-Website Edit Item Modal (Owner Only) -->
+  <!-- Edit Item Modal (Owner Only) -->
   <div id="edit-modal" class="modal hidden">
     <div class="modal-box">
-      <h3>Edit Menu Item</h3>
+      <h3>✏️ Edit Product</h3>
       <input type="hidden" id="edit-id" />
-      <input type="text" id="edit-name" placeholder="Item Name" />
+      <input type="text" id="edit-name" placeholder="Product Name" />
       <select id="edit-category">
+        <option value="Cookies">Cookies</option>
         <option value="Chocolates">Chocolates</option>
-        <option value="Pastries">Pastries</option>
-        <option value="Mithai Fusion">Mithai Fusion</option>
-        <option value="Gift Boxes">Gift Boxes</option>
+        <option value="Namkeen & Snacks">Namkeen & Snacks</option>
+        <option value="Pastries & Cakes">Pastries & Cakes</option>
+        <option value="Drinks & Essentials">Drinks & Essentials</option>
       </select>
+      <input type="text" id="edit-weight" placeholder="Pack Size (e.g., 200G PACK)" />
       <input type="number" id="edit-price" placeholder="Price (₹)" />
-      <input type="text" id="edit-tag" placeholder="Tag (e.g., Eggless, Signature)" />
       <input type="url" id="edit-image" placeholder="Photo URL (https://...)" />
       <input type="text" id="edit-desc" placeholder="Description" />
       <div class="modal-actions">
@@ -206,6 +384,6 @@
     </div>
   </div>
 
-  <script type="module" src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
