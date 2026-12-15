@@ -1,0 +1,95 @@
+:root {
+  /* Pistachio, Berry Jam & Espresso Palette */
+  --bg: #f3f7f0;
+  --surface: #ffffff;
+  --text: #1e1a19;
+  --muted: #5c5754;
+  --accent: #9e2a4b;
+  --accent-hover: #7d1e39;
+  --secondary-accent: #557c4b;
+  --badge-bg: rgba(136, 176, 125, 0.25);
+  --badge-border: #8eb882;
+  --badge-text: #d9edd2;
+  --border: #dce5d6;
+  --shadow: 0 12px 32px rgba(30, 26, 25, 0.07);
+}
+
+body.dark-theme {
+  /* Dark Espresso, Matcha & Berry Palette */
+  --bg: #131714;
+  --surface: #1c221d;
+  --text: #eff4ec;
+  --muted: #9ea89b;
+  --accent: #d95276;
+  --accent-hover: #e86b8d;
+  --secondary-accent: #7da870;
+  --border: #2c362e;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 6%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.logo span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.nav-links a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.icon-btn, .owner-pill, .cart-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.5rem 0.95rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 6
