@@ -5,9 +5,9 @@ const SHOP_INFO = {
   shopName: "VELVET CONFECTIONERY",
   taglineSub: "FRESH CAKES, BAKERY & SNACKS • EST. 2026",
   ownerName: "Shourya",                        // Your Name
-  ownerGmail: "velvetconfectionery@gmail.com", // Your Gmail
-  whatsappNumber: "919876543210",              // Your WhatsApp number (91 + 10 digits)
-  whatsappDisplay: "+91 98765 43210",
+  ownerGmail: "shouryak026@gmail.com", // Your Gmail
+  whatsappNumber: "917982148944",              // Your WhatsApp number (91 + 10 digits)
+  whatsappDisplay: "+91 79821 48944",
   address: "Vaishali, Ghaziabad, UP",
   hours: "Open Daily: 9:30 AM – 10:00 PM",
   ownerPassword: "sweet"                       // Secret password to unlock Owner Studio
